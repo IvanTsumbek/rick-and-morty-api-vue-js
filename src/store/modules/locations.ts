@@ -26,9 +26,10 @@ const locations: Module<LocationState, RootState> = {
         const page = getters.getCurrentPage;
 
         const response = await axios.get<{ info: Info; results: Location[] }>(
-          `https://rickandmortyapi.com/api/location/?page=${page}`
+          `http://127.0.0.1:8000/api/location?page=${page}`
         );
         //console.log(response.data);
+
 
         commit("setLocations", response.data.results);
         commit("setInfo", response.data.info);

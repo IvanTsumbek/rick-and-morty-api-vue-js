@@ -24,7 +24,7 @@ const episodes: Module<EpisodeState, RootState> = {
       commit("setError", null);
       try {
         const response = await axios.get<{ info: Info; results: Episode[] }>(
-          `https://rickandmortyapi.com/api/episode/?page=${state.page}`
+          `http://127.0.0.1:8000/api/episode?page=${state.page}`
         );
 
         commit("setEpisodes", response.data.results);

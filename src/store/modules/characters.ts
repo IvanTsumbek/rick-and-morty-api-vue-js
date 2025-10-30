@@ -53,7 +53,7 @@ const characters: Module<CharactersState, RootState> = {
         const page = getters.getCurrentPage;
 
         const response = await axios.get<{ info: Info; results: Character[] }>(
-          `https://rickandmortyapi.com/api/character/?page=${page}&${params.toString()}`
+          `http://127.0.0.1:8000/api/character/?page=${page}&${params.toString()}`
         );
 
         commit("setCharacters", response.data.results);
